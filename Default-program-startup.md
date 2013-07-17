@@ -16,7 +16,14 @@ When all done, it search for all 'phoxy' tag attribute, and makes phoxy query on
 
 # Determining handler
 With default rewrite rules all requests translated as: index.php?a=%QUERY%
-At the index.php searching and load module container. All get parametres provided with alphabite order.
-(ex: api/main?width=30&height=20 will be translated to correspond method as: method(20, 30)
-You could use: api/main?a=30&b=20)
+At the index.php searching and load module container. All get parametres provided with alphabite order.<br>
+_(ex: api/main?width=30&height=20 will be translated to correspond method as: method(20, 30) You could use: api/main?a=30&b=20)_
 
+# Methods types
+* private: could be used only in handler class
+* protected: could be called externally(from browser, with [rpc](http://en.wikipedia.org/wiki/Remote_procedure_call)), should return array. (*)
+* public: could be called from any php class, but cant be called with rpc.
+(*) This type of methods could be called as public, too. If that happens, data from 'data' array cell extracted.
+
+# Handler result
+Handler returns associative array, encoded with [json](http://en.wikipedia.org/wiki/JSON)
