@@ -1,6 +1,7 @@
 # Where code stored?
 With default settings all handlers stored in /api/ folder, at the site root. So you should write it in /api/main.php file.
 Function that called by default has name `Reserve`, so you should write it HERE.
+```
 class main extends api
 {
   protected function Reserve()
@@ -8,9 +9,13 @@ class main extends api
     // HERE
   }
 }
+```
 # Error message style
-return array("error" => "Hello world");
+`return array("error" => "Hello world");`
 # EJS template style
-retur
+`return array("design" => "hello.ejs");`
 You need to create ejs file, like /hello.ejs
-Then write to it: Hello world!!
+Then write to it: `Hello world!!`
+# EJS dynamic style
+`return array("design" => "dynamic", "data" => array("time" => time()));`
+And you need /dynamic.ejs with `Hello world, server time <%= time %>.` content.
