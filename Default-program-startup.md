@@ -36,4 +36,8 @@ Few fields are reserved:
 * script - array of required scripts. (This array using with require function call, as first parameter)
 * routeline - function name to execute(global namespace)
 
-
+# Caching
+Please make sure, that your web server configured for caching all images, js and ejs files.
+And ofc, you could make explicit caching of handler result with [header](http://php.net/manual/ru/function.header.php) function.
+Anyway, if you cant change web server config, all ejs files are "cached" in browser with temporary(before next full reload) storage.
+Important! Make sure that [keep-alive](http://en.wikipedia.org/wiki/Keepalive) is enabled at your web server.
