@@ -14,3 +14,9 @@ At the next time, phoxy loads all required libs:<br>
 
 When all done, it search for all 'phoxy' tag attribute, and makes phoxy query on it. Basicaly it querys api/main url.
 
+# Determining handler
+With default rewrite rules all requests translated as: index.php?a=%QUERY%
+At the index.php searching and load module container. All get parametres provided with alphabite order.
+(ex: api/main?width=30&height=20 will be translated to correspond method as: method(20, 30)
+You could use: api/main?a=30&b=20)
+
