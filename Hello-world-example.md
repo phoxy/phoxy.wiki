@@ -13,9 +13,9 @@ class main extends api
 # Error message style
 `return array("error" => "Hello world");`
 # EJS template style
-`return array("design" => "hello.ejs");`
-You need to create ejs file, like /hello.ejs
+`return array("design" => "hello.ejs");`<br>
+You need to create ejs file, like /hello.ejs<br>
 Then write to it: `Hello world!!`
 # EJS dynamic style
-`return array("design" => "dynamic", "data" => array("time" => time()));`
+`return array("design" => "dynamic", "data" => array("time" => time()));`<br>
 And you need /dynamic.ejs with `Hello world, server time <%= time %>.` content.
