@@ -27,3 +27,13 @@ _(ex: api/main?width=30&height=20 will be translated to correspond method as: me
 
 # Handler result
 Handler returns associative array, encoded with [json](http://en.wikipedia.org/wiki/JSON)
+Few fields are reserved:
+* data - associative array of any kind user data. Store search result, content, etc. here.
+* design - url or name of [EJS](http://embeddedjs.com/) file. This template will be rendered with ejs data recieved from 'data' field. For loading frames into ejs frames use phoxy.DeferRender()
+* result - HTML tag id to render ejs in. If missed - design will append to body.
+* reset - force full page reload(causing to stop current JS intance and make load it from begin)
+* error - show error message(with [alert](http://www.w3schools.com/js/js_popup.asp)), and ignore all other fields(except reset).
+* script - array of required scripts. (This array using with require function call, as first parameter)
+* routeline - function name to execute(global namespace)
+
+
