@@ -5,7 +5,7 @@ phoxy.DeferRender is mechanism that async load design component. It could be use
 <head>
 </head>
 <body>
-  <div><%= phoxy.DeferRender('menu_elements', {}) %></div>
+  <div><%= phoxy.DeferRender('menu_elements') %></div>
   <div><%= phoxy.DeferRender('user_profile', {id: user_id}) %></div>
 <%= phoxy.DeferRender('footer') %>
 </body>
