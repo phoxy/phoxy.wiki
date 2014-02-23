@@ -1,3 +1,40 @@
+phoxy.DeferRender is mechanism that async load design component. It could be used for static or conditional subdesign load.
+
+```
+<html>
+<head>
+</head>
+<body>
+  <div><%= phoxy.DeferRender('menu_elements', {}) %></div>
+  <div><%= phoxy.DeferRender('user_profile', {id: user_id}) %></div>
+<%= phoxy.DeferRender('footer') %>
+</body>
+<html>
+```
+
+Function returns string with unique div element code:
+`<div id='#33dfs4re1ewdf495f4' data-debug_comment='Staged for defer loading. Will be anigilated soon'></div>`
+
+As soon as all required information downloaded, div replaced with target design.
+
+===
+
+If required for render data not ready, you could render exactly when you get information:
+```
+function GetData(callback)
+{
+  function AfterDownloadComplete(data)
+  {
+    callback(data);
+  }
+  // downloading data code
+}
+%>
+<%= phoxy.DeferRender('design', GetData) %>
+```
+====
+Complete example with all call variations
+
 ```
 <%
 
