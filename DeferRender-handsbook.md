@@ -15,8 +15,32 @@ phoxy.DeferRender is mechanism that async load design component. It could be use
 Function returns string with unique div element code:
 `<div id='#33dfs4re1ewdf495f4' data-debug_comment='Staged for defer loading. Will be anigilated soon'></div>`
 
+Will be rendered as
+```
+<html>
+<head>
+</head>
+<body>
+  <div><div id='#4rkj4f49fdkfjsafff' data-debug_comment='Staged for defer loading. Will be anigilated soon'></div>
+  <div><div id='#33dfs4re1ewdf495f4' data-debug_comment='Staged for defer loading. Will be anigilated soon'></div>
+<div id='#fdl3f9duf33fdijlsa' data-debug_comment='Staged for defer loading. Will be anigilated soon'>
+</body>
+<html>
+```
 As soon as all required information downloaded, div replaced with target design.
-
+```
+<html>
+<head>
+</head>
+<body>
+  <div><a href='#'>Home</a><a href='#'>About</a></div>
+  <div>User id: 1</div>
+Footer!
+This is the footer!
+<div>I said FOOOOOTER</div>
+</body>
+<html>
+```
 ===
 
 If required for render data not ready, you could render exactly when you get information:
