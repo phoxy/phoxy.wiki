@@ -2,8 +2,7 @@
 At the first, client recieves content of the index.html
 Witch simplified code explained here:
 `<script phoxy="main" data-main="phoxy" src="phoxy_loader.js" type="text/javascript"></script>`
-or (deprecated)
-`<script phoxy="main" data-main="phoxy" src="libs/require.js"></script>`
+`<script phoxy="main" data-main="phoxy" src="libs/require.js"></script>` (deprecated)
 
 It means that browser requesting [require.js](http://requirejs.org/) library, witch looking for _data-main_ attributes. And it load phoxy.js, from the same directory as the index.html contains. When phoxy load completed it makes rpc call to every _phoxy_ attr (api/main).
 
