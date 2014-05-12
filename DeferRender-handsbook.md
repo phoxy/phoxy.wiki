@@ -57,6 +57,20 @@ function GetData(callback)
 <%= phoxy.DeferRender('design', GetData) %>
 ```
 ====
+
+For dynamic design choose your could use design callback like
+```
+function SelectDesign(data)
+{
+  if (data.UID == 0)
+    return 'login/form';
+  return 'login/welcome';
+}
+%>
+<%= phoxy.DeferRender(SelectDesign, 'users/UID') %>
+```
+This code will make `api/users/UID` call, then recieve *data*, and provide it to `SelectDesign` callback. After that design with template with *data* will be downloaded and rendered.
+====
 Complete example with all call variations
 
 ```
@@ -89,12 +103,14 @@ function AsyncGenerate(callback)
 
 %>
 
-<% phoxy.DeferRender('http://DesignURL', {'data': 'already_avaible'}) %>
-<% phoxy.DeferRender('http://DesignURL', 'http://DataWillBeLoaded') %>
-<% phoxy.DeferRender('http://DesignURL', GenerateData) %>
-<% phoxy.DeferRender('http://DesignURL', AsyncLoad) %>
-<% phoxy.DeferRender('http://DesignURL', AsyncGenerate) %>
+<%= phoxy.DeferRender('http://DesignURL', {'data': 'already_avaible'}) %>
+<%= phoxy.DeferRender('http://DesignURL', 'http://DataWillBeLoaded') %>
+<%= phoxy.DeferRender('http://DesignURL', GenerateData) %>
+<%= phoxy.DeferRender('http://DesignURL', AsyncLoad) %>
+<%= phoxy.DeferRender('http://DesignURL', AsyncGenerate) %>
 
-<% phoxy.DeferRender('http://RPCURL', undefined) %>
-<% phoxy.DeferRender({'rpc': 'returned_object'}, undefined) %>
+<%= phoxy.DeferRender(DynamicDesignChoose, 'any_data_source') %>
+
+<%= phoxy.DeferRender('http://RPCURL', undefined) %>
+<%= phoxy.DeferRender({'rpc': 'returned_object'}, undefined) %>
 ```
