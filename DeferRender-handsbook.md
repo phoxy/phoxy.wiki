@@ -13,7 +13,7 @@ phoxy.DeferRender is mechanism that async load design component. It could be use
 ```
 
 Function returns string with unique div element code:
-`<defer_render id='#33dfs4re1ewdf495f4'></defer_render>`
+`<defer_render id='33dfs4re1ewdf495f4'></defer_render>`
 
 Will be rendered as
 ```
@@ -21,9 +21,9 @@ Will be rendered as
 <head>
 </head>
 <body>
-  <div><defer_render id='#4rkj4f49fdkfjsafff'></defer_render></div>
-  <div><defer_render id='#33dfs4re1ewdf495f4'></defer_render></div>
-<defer_render id='#fdl3f9duf33fdijlsa'></defer_render>
+  <div><defer_render id='4rkj4f49fdkfjsafff'></defer_render></div>
+  <div><defer_render id='33dfs4re1ewdf495f4'></defer_render></div>
+<defer_render id='fdl3f9duf33fdijlsa'></defer_render>
 </body>
 <html>
 ```
