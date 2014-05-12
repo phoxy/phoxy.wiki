@@ -1,4 +1,4 @@
-phoxy.DeferRender(design, data, callback) is mechanism that async load design component.
+`phoxy.DeferRender(design, data, callback)` is mechanism that async load design component.
 It could be used for static or conditional subdesign load.
 
 Function returns string with unique div element code:
@@ -10,7 +10,7 @@ That replaces with design as soon as those conditions true:
 * design available(url may be passed directly or determined from callback)
 After design was served to page, callback is invoking.
 
-phoxy.DeferRender({}, undefined) can handle api result. (Extract from 'design' and 'data' object fields)
+`phoxy.DeferRender({}, undefined)` can handle api result. (Extract from `design` and `data` object fields)
 
 ```
 <html>
