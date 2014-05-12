@@ -1,11 +1,16 @@
-phoxy.DeferRender is mechanism that async load design component.
+phoxy.DeferRender(design, data, callback) is mechanism that async load design component.
 It could be used for static or conditional subdesign load.
 
 Function returns string with unique div element code:
+
 `<defer_render id='33dfs4re1ewdf495f4'></defer_render>`
+
 That replaces with design as soon as those conditions true:
-* data avaible
-* design avaible
+* data available(may be passed directly, generated, requested with api call, async loaded etc.)
+* design available(url may be passed directly or determined from callback)
+After design was served to page, callback is invoking.
+
+phoxy.DeferRender({}, undefined) can handle api result. (Extract from 'design' and 'data' object fields)
 
 ```
 <html>
