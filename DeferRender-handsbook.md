@@ -79,7 +79,7 @@ function SelectDesign(data)
 <%= phoxy.DeferRender(SelectDesign, 'users/UID') %>
 ```
 
-This code will make `api/users/UID` call, then recieve *data*, and provide it to `SelectDesign` callback. After that design with template with *data* will be downloaded and rendered.
+This code will make `api/users/UID` call, then recieve *data*, and provide it to `SelectDesign` callback. Then design template will be downloaded and rendered.
 
 ====
 Complete example with all call variations
