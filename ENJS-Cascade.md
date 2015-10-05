@@ -60,3 +60,11 @@ __this.CascadeDesign('button', {}, function()
 </form>
 ```
 (Hey, you knew that chain callback has cross-context? `__this` is your slice context and `this` is target design context. You're welcome.)
+
+# Request server
+Often you would require cascade that has at least partially data unknown. Lets start slow.
+You know that you should render news feed, but you do not know ether data or design for it. You just know - it should be at home page. That easy. `__this.DeferRequest('news/feed')`. Will produce ajax request(`api/news/feed`), recieve both data and design, respect each other keyword(ex: `cache`, `script`), except `result` and `replace`. Those keywords tells phoxy where to render by default, and obviously should be ignored. Because we just said: render here. We know better - we require cascade in that exact place.
+
+Hope you get it. Download data and commands, execute commands, and as result download design and script files, when everything ready, render design with data in exact place we asked about.
+
+Now, imagine we know what should be rendered, but missing data. For example we do not satisfied with design provided with data by server. For instance we making admin console. We get user profile, but now we want overload it. Thats ok, just write `__this.DeferRender('admin/profile', 'user/profile')`. This will make ajax request `api/user/profile`, and render it with `ejs/admin/profile.ejs` snippet.
