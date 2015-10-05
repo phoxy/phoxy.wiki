@@ -1,0 +1,5 @@
+# Overview
+Phoxy standing about simplification and rationalization. While server side framework forcing developer to simplify data, browser side forcing to reuse that data. When you respect both those ideas, you unleash potential of caching subsystem. Every your project become cache-success, even before you thought about. When you work on cache optimisation a little, your project become offline-executable.
+
+ENJS Cascade subsystem is about reusing same data in different places. This goal achieved by split design into small snippets, that would attached at any random point of page. Each single snipped require initialized data object OR url where that data could be downloaded. So when your design snipped is in close relation ship, you feed him with object. When its hard to provide whole information, you just say where it stored on the server. And with caching subsystem it works just like absolute path reference, without any headaches with global variables or closure mess.
+
