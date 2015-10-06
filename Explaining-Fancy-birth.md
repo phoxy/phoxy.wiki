@@ -27,4 +27,47 @@ If data could be generated locally, it would be done(data is functor) with `Pray
 
 After data is received, `DataLoadedCallback` is invoked, and then `Decision` rescheduled. That's end of the hope.
 
-##
+## Fortune (server request for design and data)
+Obliviously, if you hadn't will, you have no chance at all. Thats why it ends with `Vision`. Child wasn't born.
+If you has 'packed' soul(prepared object), then its `Presage(object)` what exactly would happen.
+And lastly, if you have only 'name'(url for ajax request), then its `Prophecy(string)` of future(which in turn become presage).
+
+# Oracle/Religion stage (supplement of missing)
+Understand it not as fact, but 'what we do'. Or what we send to mortal one.
+
+## Vision (cancellation of birth)
+Weakest in that stage. If something went wrong(but with no fatal errors!), and birth couldn't happened, then we say, that somebody had `Vision`. There we just execute `Fancy` callback. Useful for resolving design on conditions and more.
+
+## Prophecy (request data+design from server)
+His name were spoken, that's how `Prophecy` sounds. Prophecy continues with `Plea`, where we asking for more details. And when we get whole picture, we could call(literally) it `Presage`.
+
+## Presage (born from packed soul)
+We saw picture, which `Presage` what would happened. We know exactly how it looks like. Presage tells people what would happen in future.
+Exactly what happens on this stage, phoxy satisfy every unnecessary for birth keywoard with `Boon`, and then reschedule `Decision`, with known design and data keywords, received from object.
+
+# Expression stage (physical world doings)
+## Pray (generate data with functor)
+Thats easy. It supplied with functor and callback. We execute functor, and wait until it reports of finish.
+Its like praying, we begin praying, and wait until it give a result.
+
+## Mutation (choose design from function)
+Before child could be born we should know how exactly it looks like. But it could change form. In case of mutation. When you supply `Fancy` with design functor, you always could change your mind, and switch design.
+
+When mutation made it choice, `Desicion` is recheduled. (Design could be functor again. If you not afraid of endless loops).
+
+## Conceive (actual action for birth)
+At that stage everything is ready for ENJS invoke. And we just do it. Future such determined so it just happens. `Render` making actual low level work, and reports into `RenderedCallback`, which reports into `this.callback`, and then birth is done. It reports into phoxy. End of story.
+
+# Utils
+## Desire (request server, and invoke callback)
+`Desire` sounds as `Plea` in ears of god. Thats why it becomes true. And after it fullfilled, desirous get noticed. And he will be happy.
+
+## Plea (request server, process request, invoke callback)
+It makes actual low level AJAX, and then process each word with `Boon`. In case we met server error or anything similar important. For example scripts.
+
+## Boon (process keywords)
+`Boon` making simple task. It removes keywords that could possibly breaks flow(such as `design`). And then process other remain. When everything done it reports to target person.(Mnemonic: give boon).
+
+# Execution example
+
+# Example 1
