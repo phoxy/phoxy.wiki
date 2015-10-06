@@ -70,4 +70,45 @@ It makes actual low level AJAX, and then process each word with `Boon`. In case 
 
 # Execution example
 
-# Example 1
+## Example 1
+```js
+// We executed phoxy.Fancy with "main/body" and {} which mean we want render without data
+phoxy.birth main/body
+render.js:145 Object {}
+// We making decision
+render.js:147 Decision ["main/body", Object, function]
+// Since we have both design and date, its a Fate to be born.
+render.js:147 Fate ["main/body", Object]
+// So we just doing Conveive, and its done
+render.js:147 Conceive ["main/body", Object]
+// Keyword Design or Request means that EJS snipped executed Cascade.
+// It this case there was __this.CascadeDesign('main/head', {})
+render.js:147 Design main/head Object {}
+```
+
+## Example 2
+```js
+// We executed Fancy with one parameter "utils/upload", which mean we want request server
+phoxy.birth utils/upload
+render.js:145 undefined
+// We making decision, since we have no spirit, its fortune(why fortune? what if server offline?)
+render.js:147 Decision ["utils/upload", undefined, function]
+// Because we know only name its Prophecy
+render.js:147 Fortune ["utils/upload"]
+// And each Prophecy ends up with Plea, because people struggle, they want that child
+render.js:147 Prophecy ["utils/upload"]
+// And each Plea ends with Boon
+render.js:147 Plea ["utils/upload", function]
+render.js:147 Boon [Object, function]
+// After plea was fullfiled prophecy become presage. Which has its own boon
+render.js:147 Presage [Object]
+// And when everything good happened, its decision again
+render.js:147 Boon [Object, function]
+// Now we have both design and data (that were returned from server)
+render.js:147 Decision ["upload/input", Object, function]
+// And its fate to be born. Ofcourse
+render.js:147 Fate ["upload/input", Object]
+// We do conceive and its done.
+render.js:147 Conceive ["upload/input", Object]
+render.js:147 Design upload/result.feed Object {}
+```
