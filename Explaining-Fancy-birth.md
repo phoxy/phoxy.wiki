@@ -112,3 +112,70 @@ render.js:147 Fate ["upload/input", Object]
 render.js:147 Conceive ["upload/input", Object]
 render.js:147 Design upload/result.feed Object {}
 ```
+
+## Example 3
+```js
+// We executed Fancy with one parameter "status", which mean we want request server
+phoxy.birth status
+render.js:145 undefined
+// Because we know only name, its fortune, that become prophecy, and then after presage we making decision
+render.js:147 Decision ["status", undefined, function]
+render.js:147 Fortune ["status"]
+render.js:147 Prophecy ["status"]
+render.js:147 Plea ["status", function]
+render.js:147 Boon [Object, function]
+render.js:147 Presage [Object]
+render.js:147 Boon [Object, function]
+// Meanwhile conceive happened interesting things
+render.js:147 Decision ["status/init", Object, function]
+render.js:147 Fate ["status/init", Object]
+render.js:147 Conceive ["status/init", Object]
+// Snippet requested draw of fourth progress bars with different data
+render.js:147 Design status/progress Object {name: "Done tasks", state: Object}
+render.js:147 Design status/progress Object {name: "Search object on map", state: Array[2]}
+render.js:147 Design status/progress Object {name: "Search path through object", state: Object}
+render.js:147 Design status/progress Object {name: "Collect information about path", state: Object}
+// And after cascade ready, he want function Update to be executed
+render.js:147 DeferCascade Update()
+{
+  if (!__this.first().is(':visible'))
+    return;
+
+  phoxy.AJAX(['status', (new Date).getTime()], function(r)
+  {
+    __this.first().find('.progress').each(function()
+    {
+      v…
+```
+
+Each progress bar log similar, and looks like:
+```js
+phoxy.birth status/progress
+render.js:145 Object {name: "Done tasks", state: Object}
+render.js:147 Decision ["status/progress", Object, function]
+render.js:147 Fate ["status/progress", Object]
+render.js:147 Conceive ["status/progress", Object]
+```
+
+And complete log(with collapsed birth groups):
+```js
+DEBUG phoxy.Fancy ["status", undefined, function, true]
+internal.js:43 DEBUG phoxy.Fancy ["utils/upload", undefined, function, true]
+// There was actual Conceive
+internal.js:43 DEBUG phoxy.DeferRender ["status/progress", Object, function, undefined]
+internal.js:43 DEBUG phoxy.DeferRender ["status/progress", Object, function, undefined]
+internal.js:43 DEBUG phoxy.DeferRender ["status/progress", Object, function, undefined]
+internal.js:43 DEBUG phoxy.DeferRender ["status/progress", Object, function, undefined]
+// Birth reported after it actually was executed. 
+render.js:144 phoxy.birth status
+// Queued cascade rendering began to render
+internal.js:43 DEBUG phoxy.Fancy ["status/progress", Object, function, true]
+internal.js:43 DEBUG phoxy.Fancy ["status/progress", Object, function, true]
+internal.js:43 DEBUG phoxy.Fancy ["status/progress", Object, function, true]
+internal.js:43 DEBUG phoxy.Fancy ["status/progress", Object, function, true]
+render.js:144 phoxy.birth status/progress
+render.js:144 phoxy.birth status/progress
+render.js:144 phoxy.birth status/progress
+render.js:144 phoxy.birth status/progress
+// We get four birth, and now DeferCascade executed
+```
