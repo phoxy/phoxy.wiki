@@ -159,7 +159,7 @@ render.js:147 Conceive ["status/progress", Object]
 
 And complete log(with collapsed birth groups):
 ```js
-DEBUG phoxy.Fancy ["status", undefined, function, true]
+internal.js:43 DEBUG phoxy.Fancy ["status", undefined, function, true]
 internal.js:43 DEBUG phoxy.Fancy ["utils/upload", undefined, function, true]
 // There was actual Conceive
 internal.js:43 DEBUG phoxy.DeferRender ["status/progress", Object, function, undefined]
