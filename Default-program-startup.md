@@ -1,3 +1,48 @@
+# Intro
+Since first release of phoxy whole paradigm of startup has changed. After successfully meet with real world problems phoxy changed it angle. We introduced `Cascades`, `AsyncCallstack` and more. It slightly differs to [v1.0.0](https://github.com/phoxy/phoxy/blob/v1.0.0/phoxy.js). And with evolving it become obviously that we should prefer startup flexibility over simplicity. Just keep in mind, phoxy still never doing anything without explicit ask. (Comparing to Angular)
+Nevertheless initialization often means several things be done by default. You always could disable them, but they would be done, if you didn't.
+
+# Bootstrap
+Early phoxy configuration called boostraping. If you prefer learning on example code, please visit [bootstrap](https://github.com/phoxy/bootstrap) project.
+
+Steps to get phoxy ready:
+
+1. Satisfy phoxy dependencies
+2. Select phoxy working mode`s (*optional*)
+3. Load phoxy submodules
+4. Compile phoxy object **phoxy become ready**
+5. Override methods (*optional*)
+6. Execute initial user code (*optional*)
+7. Execute handler matched to current url (*optional*)
+
+# 1. Satisfying dependencies
+Phoxy strugling on additional js modules load.
+It stuck in endless asynchronous cycle, waiting for [require.js](http://requirejs.org/) become available.
+Once `require` methods available, submodules become loaded, and compilation done.
+
+# 2. Select modes
+You should check *Phoxy working modes* for additional information.
+
+Critically to know is `wait` flag. Which switch submodules load into manual mode.
+You could continue boostraping with `phoxy._.EarlyStage.EntryPoint()` execution.
+Obviously mode should be set before `phoxy.js` is loaded into runtime.
+
+# 3. Load submodules
+For fuhrer development and code readability phoxy split into submodules. Although script linked from webpage with `<script>` most likely will never cached locally. (Browser still recheck freshness, and expecting 304 answer). That's why size of first script matters.
+
+In compiled version of phoxy only one submodule is present. Its `phoxy.submodules.js`, which contains everything. After `subsystems` and `sync_require` is ready, begins compilation.
+
+# 4. Phoxy compile
+Its simple state when runtime object constructs, binding and filling methods, overriding `enjs` and other subsystems. It using `phoxy.early` and `phoxy._.config` object to select `defaults` and `modes`.
+
+# 5. Override methods (optional)
+As you may noticed, phoxy allows to create bootstrap callbacks, on each significant milestone. After compilation you become able to do `monkey patching` which is widely spread over framework and it dependencies. Just keep in mind, each patch over exsisting module should respect 
+
+# Whats next?
+After compilation stage, phoxy enter runtime level 3, and fully ready to get things done. Bootstraping successfully finished.
+After that, javascript execution finished, and phoxy literally doing nothing, waiting for first commands to execute. They could be invoked by user event, or timer, or anything you want.
+But we offer defaults way to furer execution.
+
 # Initialisation
 At the first, client recieves content of the index.html
 Witch simplified code explained here:
