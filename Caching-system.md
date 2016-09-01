@@ -1,3 +1,5 @@
+> phoxy ~1.4.6
+
 One of the phoxy cory features - split data into pieces, and effectively cache it on client(ex: [localStorage](https://en.wikipedia.org/wiki/Web_storage)), 3rd proxy(ex: [CDN](https://en.wikipedia.org/wiki/Content_delivery_network)), and at server itself(ex: [reverse proxy](https://en.wikipedia.org/wiki/Reverse_proxy)).
 
 Our assurance stands for: the lesser real load to server application, the faster whole project works. You may picture it as [super-seeding](https://en.wikipedia.org/wiki/Super-seeding) in bit-torrent protocol. Phoxy is not about p2p yet, but idea here - when one get similar information - it should be available for everyone.
