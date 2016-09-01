@@ -60,7 +60,8 @@ Result no means cache won't be applied in that scope. First situation is recomme
 # How to parse caching fields in result
 
 Phoxy will append that to your regular answer:
-``` // example
+```
+// example
 "cache" =>
 [
   "global" => "1d",
