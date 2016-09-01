@@ -15,6 +15,7 @@ Usually, in recommended bundle: application(ex: apache) - reverse proxy (ex: ngi
 * global - cache on nginx + cdn + browser
 * session - cache on browser and maybe at nginx/cdn (if you're lucky)
 * local - no action, application should handle it
+
 **Advice**: using CDN with clouds will dramatically reduce cost of the cloud. Setup it to cache api requests too.
 
 # What if multiple modules used cache
