@@ -52,7 +52,7 @@ Result no means cache won't be applied in that scope. First situation is recomme
 
 # How to set cache in your code
 
-* `default_addons` to set default value
+* `phoxy_conf`: `cache_global`, `cache_session`, `cache_local` to set default value
 * "cache" field in `protected returns` is always parsing. (To avoid that flag `phoxy::Load('module', true)`) 
 * `phoxy::SetCacheTimeout(scope, timeout)` or `phoxy::SetCacheTimeoutTimestamp(scope, timestring)`
 * `phoxy_return_worker::NewCache(array)` for more advanced use
